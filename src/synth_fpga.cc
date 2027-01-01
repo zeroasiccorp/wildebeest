@@ -1530,15 +1530,12 @@ struct SynthFpgaPass : public ScriptPass {
     //
     if (y2xor.count(y) == 0) {
 
-      // If this 'y' leaf has been already visited then set this info.
+      // Keep 'y' only if it is reached an odd number of times from 'xh' (the
+      // XOR head) : since a ^ a = 0, a leaf reached twice cancels out.
       //
-      if ((xh->leaves).find(y) != (xh->leaves).end()) {
-        // log_warning("Found duplicated leaf during XOR tree analysis\n");
+      if (!xh->leaves.erase(y)) {
+        xh->leaves.insert(y);
       }
-
-      // Insert 'y' in the leaves of 'xh' (the XOR head)
-      //
-      xh->leaves.insert(y);
 
       // Associate an Id to this leaf if not visited yet.
       //
